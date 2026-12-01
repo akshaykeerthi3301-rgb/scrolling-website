@@ -90,7 +90,7 @@ export const jobinkoStudy: Study = {
     },
     {
       title: "Salary scoring was cancelled by its own measurement",
-      body: "The plan assumed salary could not be modelled. That had been measured on posting text, never on the structured fields job-board interfaces return. Measured across 3,509 live India roles from six providers, a structured salary value appeared on 1.1 percent, so the feature was cancelled half a day in. The measurement gate was the deliverable, not the feature.",
+      body: "The plan assumed salary could be a ranking signal. Before building it, I measured how many listings actually disclose pay: only 2.2 percent do. Salary matching was dropped on that evidence, and the measurement gate, not the feature, was the deliverable.",
     },
     {
       title: "Two of my own claims were wrong",
@@ -121,7 +121,7 @@ export const jobinkoStudy: Study = {
   questions: [
     "After Stage A, the product hid no role at all. When is disclosure a better precision strategy than refusal, and when is it not?",
     "The founder reversed 'never apply on the candidate's behalf'. What evidence would you require before reversing a rule that defined the product?",
-    "Only 1.1 percent of India roles carried a structured salary. How should a product handle salary honestly when the data is that thin?",
+    "Only 2.2 percent of listings disclosed pay. How should a product handle salary honestly when the data is that thin?",
     "If foundation models absorb the explanation layer, what remains of the moat, and how would you test it?",
     "Design the first 25-person cohort to test the promise that nothing shown is a role the candidate cannot get. What would you count as failure?",
   ],
