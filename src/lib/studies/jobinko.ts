@@ -99,6 +99,10 @@ export const jobinkoStudy: Study = {
   ],
   results: [
     "Live at jobinko.in. A UI makeover was deployed on 10 Nov 2026.",
+    "Indexes 23,718 listings a day from 1,567 company career pages, which I scoped and chose as sources.",
+    "Priorities were set from 5+ user interviews and usage data.",
+    "A 633-test suite gates every release. A feature was rolled back within a day when 78% of its outputs failed checks.",
+    "Running cost was cut 42% by removing a redundant processing step.",
     "408 commits and 180 test files in the repository, and a roadmap with checkable tasks.",
     "A decision log of more than forty staged entries, each with the date, the measurement and the reversal where there was one.",
     "A standing evidence rule for the project's own reports. After a verdict of \"9 of 16 features match\" was built from a competitor's marketing pages, every number now carries one tag: observed, measured, claimed or inferred.",

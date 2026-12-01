@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main className="bg-neutral-950 pt-24 text-white">
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[0.85fr_1.15fr]">
+      <section className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
           <p className="text-sm font-semibold uppercase text-sky-300">Contact</p>
           <h1 className="mt-4 text-5xl font-semibold leading-tight md:text-6xl">

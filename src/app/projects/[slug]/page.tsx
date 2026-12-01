@@ -5,6 +5,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react"
 import { JsonLd } from "@/components/seo/json-ld";
 import { getSiteUrl, profile } from "@/lib/site";
 import { CaseStudyBody } from "@/components/case-study";
+import { ProjectMetaBar } from "@/components/project-meta";
+import { projectMeta } from "@/data/portfolioData";
 import { getWork, works } from "@/lib/works";
 
 type WorkPageProps = {
@@ -13,7 +15,7 @@ type WorkPageProps = {
 
 const statusStyle = {
   live: "bg-emerald-100 text-emerald-800",
-  code: "bg-sky-100 text-sky-800",
+  code: "bg-sky-100 text-ink",
   private: "bg-neutral-200 text-neutral-700",
 } as const;
 
@@ -33,12 +35,12 @@ export async function generateMetadata({ params }: WorkPageProps): Promise<Metad
     title: work.title,
     description: work.summary,
     alternates: {
-      canonical: `/work/${work.slug}`,
+      canonical: `/projects/${work.slug}`,
     },
     openGraph: {
       title: work.title,
       description: work.summary,
-      url: `${getSiteUrl()}/work/${work.slug}`,
+      url: `${getSiteUrl()}/projects/${work.slug}`,
       type: "article",
       authors: [profile.name],
     },
@@ -56,23 +58,23 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
   const siteUrl = getSiteUrl();
 
   return (
-    <main className="bg-neutral-100 pt-24 text-neutral-950">
+    <main className="bg-paper pt-24 text-neutral-950">
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "CreativeWork",
           name: work.title,
           description: work.summary,
-          url: `${siteUrl}/work/${work.slug}`,
+          url: `${siteUrl}/projects/${work.slug}`,
           author: {
             "@type": "Person",
             name: profile.name,
           },
         }}
       />
-      <article className="mx-auto max-w-5xl px-5 py-16 md:px-8 md:py-24">
+      <article className="mx-auto max-w-5xl px-5 py-16 md:px-10 md:py-24">
         <Link
-          href="/work"
+          href="/projects"
           className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-600 transition hover:text-neutral-950"
         >
           <ArrowLeft size={16} aria-hidden="true" />
@@ -86,7 +88,7 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
             >
               {work.status.label}
             </span>
-            <p className="mt-4 text-sm font-semibold uppercase text-red-700">
+            <p className="mt-4 text-sm font-semibold uppercase text-muted">
               {work.type} / {work.year}
             </p>
             <h1 className="mt-3 text-4xl font-semibold leading-tight md:text-6xl">{work.title}</h1>
@@ -120,6 +122,8 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
           </div>
         </div>
 
+        {projectMeta[work.slug] && <ProjectMetaBar meta={projectMeta[work.slug]} />}
+
         {work.study ? (
           <CaseStudyBody study={work.study} />
         ) : (
@@ -151,6 +155,22 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
           </section>
         </div>
         )}
+
+        {(() => {
+          const next = works[(works.findIndex((w) => w.slug === work.slug) + 1) % works.length];
+          return (
+            <Link
+              href={`/projects/${next.slug}`}
+              className="mt-16 flex items-center justify-between gap-6 rounded-sm border border-ink p-6 transition-colors duration-300 hover:bg-ink hover:text-paper md:p-8"
+            >
+              <span>
+                <span className="t-label block opacity-60">Next project</span>
+                <span className="t-h3 mt-2 block">{next.title}</span>
+              </span>
+              <ArrowRight size={24} aria-hidden="true" />
+            </Link>
+          );
+        })()}
 
         <Link
           href="/contact"

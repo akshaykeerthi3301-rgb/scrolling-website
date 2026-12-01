@@ -57,8 +57,8 @@ export const works: Work[] = [
       "Ranks job postings against a résumé with a score that shows its arithmetic, tailors résumés from confirmed facts only, and fills application forms on the employer's own site.",
     points: [
       "Live in production at jobinko.in",
-      "408 commits and 180 test files in the repository",
-      "Itemised six-part match score: the working is shown",
+      "23,718 listings a day from 1,567 company career pages",
+      "633-test suite gates every release",
       "Résumé text built only from facts the candidate confirmed",
     ],
     challenge:
@@ -168,21 +168,21 @@ export const works: Work[] = [
   {
     slug: "mind-customs",
     title: "Mind Customs",
-    type: "Go-to-market engagement",
+    type: "Go-to-market and brand growth",
     year: "2026",
     tier: "case-study",
-    status: { kind: "live", label: "Live site, built solo" },
+    status: { kind: "live", label: "Live site, ongoing engagement" },
     links: [
       { label: "Open the live site", href: "https://mind-customs.vercel.app" },
       { label: "Code on GitHub", href: "https://github.com/akshaykeerthi3301-rgb/mind-customs" },
     ],
     summary:
-      "Go-to-market strategy and website for a Bangalore automotive protection service, from who to target first to the content that reached them.",
+      "Independent go-to-market and brand growth engagement for a Bengaluru automotive service business: tiered packages, locality targeting, and visibility across Instagram, Google Business Profile and the website.",
     points: [
-      "Locality-level targeting to find the highest-intent early customers",
-      "Instagram content plan and the brand website, built end to end",
-      "Reel views went from 2K to 40K in one week of the new plan",
-      "Solo: strategy through delivery",
+      "Monthly leads up 8x and revenue up 50%+",
+      "20–35% lead-to-booking conversion",
+      "Services restructured into tiered packages and bundles",
+      "20x content reach and 5x follower growth",
     ],
     challenge:
       "A niche service (rodent-proofing mesh for cars) with almost no digital presence in Bangalore. Nobody searches for it by name, so the work was finding who has the problem and meeting them there.",
@@ -190,11 +190,12 @@ export const works: Work[] = [
       "Assessed positioning, then narrowed to the localities with the most likely early adopters. Built a content plan around the problem people recognise, and designed the website so a visitor can act quickly.",
     study: mindCustomsStudy,
     owned: [
-      "Picked narrow targeting over broad reach, and measured against the one thing that was cheap to observe: reel views.",
-      "Built the site myself, so strategy and execution stayed in one hand.",
+      "Picked narrow locality targeting over broad reach.",
+      "Restructured the offer into tiers and bundles, and added automotive clubs as an acquisition channel.",
+      "Directed the website build, made with AI coding tools.",
     ],
     outcome:
-      "Reel views rose from 2K to 40K within a week of the new content plan (the client's Instagram figures). Views are reach, not revenue; I have no sales figure to quote.",
+      "Monthly leads rose 8x and revenue 50%+, with 20–35% of leads booking, as recorded for the engagement. Content reach rose 20x and followers 5x. Which single change drove the lift has not been isolated.",
   },
   {
     slug: "fleetsense",
@@ -308,4 +309,14 @@ export const labWorks = works.filter((work) => work.tier === "lab");
 
 export function getWork(slug: string) {
   return works.find((work) => work.slug === slug);
+}
+
+/** The one outward link for a project: its live site if it has one, otherwise its code. */
+export function externalAction(work: Work) {
+  const live = work.links.find((l) => /^Open/.test(l.label));
+  const code = work.links.find((l) => /GitHub/.test(l.label));
+  const link = live ?? code;
+  if (!link) return null;
+  const host = new URL(link.href).hostname.replace(/^www\./, "");
+  return { href: link.href, label: live ? `Visit ${host}` : "View code on GitHub", kind: live ? ("live" as const) : ("code" as const) };
 }

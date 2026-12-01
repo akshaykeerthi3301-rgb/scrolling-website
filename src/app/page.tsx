@@ -1,4 +1,12 @@
-import { CinematicPortfolioExperience } from "@/components/cinematic/cinematic-portfolio-experience";
+import { Beats } from "@/components/home/beats";
+import { ContactSection } from "@/components/home/contact";
+import { Hero } from "@/components/home/hero";
+import { MinorWorks } from "@/components/home/minor-works";
+import { ProfileSection } from "@/components/home/profile";
+import { ProjectStack } from "@/components/home/project-stack";
+import { TileRails } from "@/components/home/tile-rails";
+import { SceneCounter } from "@/components/home/scene-counter";
+import { SmoothScroll } from "@/components/home/smooth-scroll";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getSiteUrl, profile } from "@/lib/site";
 
@@ -6,7 +14,7 @@ export default function Home() {
   const siteUrl = getSiteUrl();
 
   return (
-    <main className="bg-neutral-950 text-white">
+    <main className="bg-paper text-ink">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -51,7 +59,17 @@ export default function Home() {
           },
         }}
       />
-      <CinematicPortfolioExperience />
+      <SmoothScroll />
+      <SceneCounter />
+      <div className="relative z-10 rounded-b-[32px] bg-paper">
+        <Hero />
+        <Beats />
+        <ProjectStack />
+        <TileRails />
+        <MinorWorks />
+        <ProfileSection />
+      </div>
+      <ContactSection />
     </main>
   );
 }

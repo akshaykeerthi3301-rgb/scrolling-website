@@ -5,7 +5,7 @@ export const profile = {
   name: "Akshay Keerthi",
   domain: "akshaykeerthi.vercel.app",
   title:
-    "Akshay Keerthi: projects, minor works and profile. Working AI products for messy, high-stakes workflows.",
+    "Akshay Keerthi: IIM Sambalpur MBA who builds AI products. Private banking at ICICI Bank and HR operations at Amazon.",
   email: "akshaykeerthi3301@gmail.com",
   phone: "+91-8606366187",
   location: "Bangalore, India",
@@ -14,7 +14,7 @@ export const profile = {
   availability:
     "Open to roles across AI product, strategy, sales and business development, and people operations.",
   summary:
-    "IIM Sambalpur MBA. I build working AI products for messy, high-stakes workflows, after learning those workflows first-hand on a private banking desk and in Amazon HR operations.",
+    "IIM Sambalpur MBA. I build with AI. I have worked in a client-facing role in private banking at ICICI Bank, and in an employee-facing role in HR operations at Amazon.",
 };
 
 export function getSiteUrl() {
@@ -24,30 +24,36 @@ export function getSiteUrl() {
 }
 
 export const navItems = [
-  { label: "Projects", href: "/work#projects" },
-  { label: "Minor works", href: "/work#minor-works" },
-  { label: "Profile", href: "/about" },
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "Resume", href: "/resume" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const cinematicScenes = [
   {
-    eyebrow: "01 / Diagnose",
-    title: "Messy workflows first.",
-    copy: "Private banking escalations and 300–400 employee-relations cases a month showed me where a process actually breaks, and what people do when it does.",
+    eyebrow: "Client-facing",
+    title: "Private banking at ICICI Bank.",
+    copy: "Manager for 150+ CXO, HNI and UHNI clients, with INR 500 Cr+ in assets under management.",
+    metric: "INR 500 Cr+ AUM",
+    href: "/resume#experience",
+    cta: "See the experience",
+  },
+  {
+    eyebrow: "Employee-facing",
+    title: "HR operations at Amazon.",
+    copy: "HR Associate resolving 300–400 employee-relations cases a month for a globally distributed workforce, with 90%+ satisfaction.",
     metric: "300–400 cases a month",
+    href: "/resume#experience",
+    cta: "See the experience",
   },
   {
-    eyebrow: "02 / Build",
-    title: "Shipped, not slideware.",
-    copy: "Jobinko and VendorSim are live. Jobinko has 408 commits behind it and a written decision log, including the decisions I reversed.",
+    eyebrow: "Building with AI",
+    title: "Products built with AI.",
+    copy: "Founder of Jobinko, a live AI job-discovery platform, plus three more projects with written case studies.",
     metric: "Live: jobinko.in",
-  },
-  {
-    eyebrow: "03 / Control",
-    title: "AI reads. Code decides.",
-    copy: "Across my projects, models read messy text and write words. Code does the arithmetic and enforces the gates, so failures are contained.",
-    metric: "Guardrails by design",
+    href: "/projects",
+    cta: "See the projects",
   },
 ];
 
@@ -62,34 +68,34 @@ export const capabilities: Capability[] = [
   {
     icon: Layers3,
     title: "Product & discovery",
-    body: "Turning a vague complaint into a scoped product, and writing down why.",
+    body: "Setting priorities from users and data, and writing down why.",
     items: [
-      "Problem framing and product requirement documents (Jobinko, AutoRAG-Eval)",
-      "Roadmaps and decision logs, including reversals (Jobinko)",
-      "Competitor and feature-parity analysis with evidence tags",
-      "Pricing and go-to-market (Mind Customs, WebCraft AI)",
+      "User interviews and usage data to set priorities (Jobinko)",
+      "Build-or-cut calls on evidence: dropped salary matching when few listings showed pay",
+      "Product requirement documents, roadmaps and decision logs",
+      "Tiered packaging and go-to-market (Mind Customs)",
     ],
   },
   {
     icon: BrainCircuit,
-    title: "AI systems & prototyping",
-    body: "Shipping working systems where the model's job is small and checkable.",
+    title: "AI products & quality",
+    body: "Owning what gets built, the quality bar and the release call.",
     items: [
-      "Code-enforced gates around language models (CashFlowPilot, Jobinko)",
-      "Evaluation harnesses, judges and reference sets (AutoRAG-Eval)",
-      "Planner and worker agent workflows with validated tool calls",
-      "Next.js, TypeScript, Postgres and Python, shipped to production",
+      "Quality bars for AI features: a 633-test release gate (Jobinko)",
+      "Rollback decisions: pulled a feature within a day when 78% of outputs failed checks",
+      "Guardrails: code decides, models read and explain",
+      "Built with AI coding tools: Claude, Claude Code, Next.js and Supabase",
     ],
   },
   {
     icon: Briefcase,
     title: "Stakeholder & enterprise execution",
-    body: "Working with people who have money, rules or deadlines at stake.",
+    body: "Working with clients, policy owners and operations teams.",
     items: [
-      "High-net-worth client advisory and escalations (ICICI Bank)",
-      "Policy-heavy employee-relations cases under service targets (Amazon)",
-      "Marketplace vendor management and account planning (VendorSim)",
-      "Solo go-to-market delivery from strategy to launch (Mind Customs)",
+      "Single point of contact for 150+ CXO, HNI and UHNI clients (ICICI Bank)",
+      "Changed a card-eligibility policy with a data-backed case to product and senior stakeholders",
+      "300–400 employee-relations cases a month with Legal, Payroll and Operations (Amazon)",
+      "Excel (advanced), SQL (basic), Salesforce CRM, Notion",
     ],
   },
 ];
@@ -183,62 +189,61 @@ export const insights: Insight[] = [
 
 export const experience = [
   {
-    role: "Independent product builder",
-    company: "Own products",
-    location: "Bangalore",
+    role: "Founder, Jobinko",
+    company: "Jobinko",
+    location: "Bengaluru",
     period: "2026 – Present",
-    highlight: "Jobinko, VendorSim, CashFlowPilot, AutoRAG-Eval and more",
-    metric: "2 products live",
+    highlight: "Live AI job-discovery platform, built with AI coding tools. Indexes 23,718 listings a day from 1,567 company career pages.",
+    metric: "5+ user interviews shaped priorities",
   },
   {
-    role: "Private Banking Manager (M1)",
-    company: "ICICI Bank",
-    location: "Bangalore",
-    period: "Jun 2025 – Present",
-    highlight: "INR 500 Cr+ AUM across 150+ HNI/CXO clients",
-    metric: "50% MAB deficit reduction in 3 months",
-  },
-  {
-    role: "Consultant",
+    role: "Go-to-market and brand growth, independent engagement",
     company: "Mind Customs",
-    location: "Bangalore",
-    period: "May 2026",
-    highlight: "Go-to-market strategy and website build, solo",
-    metric: "Reel views 2K to 40K in 1 week",
+    location: "Bengaluru",
+    period: "Jul 2026 – Present",
+    highlight: "Tiered service packages, locality segmentation, and visibility across Instagram, Google Business Profile and the website.",
+    metric: "Leads up 8x, revenue up 50%+",
+  },
+  {
+    role: "Manager",
+    company: "ICICI Bank",
+    location: "Bengaluru",
+    period: "Jun 2025 – Jul 2026",
+    highlight: "Single point of contact for 150+ CXO, HNI, UHNI and business clients, with INR 500 Cr+ AUM and 98% retention.",
+    metric: "INR 22 Cr deficit halved in 3 months",
+  },
+  {
+    role: "HR Operations Intern",
+    company: "Scaleup Mission",
+    location: "Remote",
+    period: "Apr – May 2024",
+    highlight: "Full-cycle hiring for 15+ roles across early-stage startups.",
+    metric: "Offer-to-joining conversion up 22%",
   },
   {
     role: "HR Associate",
     company: "Amazon",
     location: "Hyderabad",
     period: "Apr 2022 – Jan 2023",
-    highlight: "300–400 employee-relations cases a month, global workforce",
-    metric: "90%+ CSAT, full SLA compliance",
-  },
-  {
-    role: "MBA — General Management",
-    company: "IIM Sambalpur",
-    location: "Odisha",
-    period: "2023 – 2025",
-    highlight: "Strategy, Analytics, HR, Marketing",
-    metric: "Placement Committee member",
+    highlight: "300–400 employee-relations cases a month for a globally distributed workforce, working with Legal, Payroll and Operations.",
+    metric: "90%+ satisfaction within SLAs",
   },
 ];
 
 export const credentials = [
-  {
-    title: "Executive Program in Forward Deployed AI Product Management",
-    issuer: "IITM Pravartak",
-  },
-  { title: "Generative AI certification", issuer: "Microsoft" },
-  { title: "Responsible AI certification", issuer: "United Nations" },
-  { title: "B.Tech, Mechanical Engineering", issuer: "College of Engineering Muttathara" },
+  { title: "Executive Program in Forward Deployed AI Product Management", issuer: "IITM Pravartak via Futurense, in progress" },
+  { title: "MBA, General Management", issuer: "IIM Sambalpur, 2023 – 2025" },
+  { title: "B.Tech, Mechanical Engineering", issuer: "College of Engineering Muttathara, 2021" },
+  { title: "Mutual Fund Distributors Certification", issuer: "NISM Series V-A, 2025" },
+  { title: "Career Essentials in Generative AI", issuer: "Microsoft" },
+  { title: "Responsible AI in Global Context", issuer: "United Nations" },
 ];
 
 export const achievements = [
-  { label: "MAB turnaround", value: "50%", detail: "INR 22 Cr to 11 Cr deficit reduction in 3 months" },
-  { label: "Reel views", value: "20x", detail: "2K to 40K in one week (Mind Customs)" },
-  { label: "Client CSAT", value: "90%+", detail: "Across 300–400 monthly cases at Amazon" },
-  { label: "National finalist", value: "Top", detail: "Startup Odisha, Cloud Printer, solo founder" },
+  { label: "Client retention", value: "98%", detail: "Fewer than 4 of 150+ clients lost at ICICI Bank" },
+  { label: "Monthly leads", value: "8x", detail: "Mind Customs, independent engagement" },
+  { label: "Listings a day", value: "23,718", detail: "From 1,567 company career pages, Jobinko" },
+  { label: "Satisfaction", value: "90%+", detail: "On 300–400 cases a month at Amazon" },
 ];
 
 export const stackHighlights = [

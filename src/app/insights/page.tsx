@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 
 export default function InsightsPage() {
   return (
-    <main className="bg-neutral-100 pt-24 text-neutral-950">
-      <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
+    <main className="bg-paper pt-24 text-neutral-950">
+      <section className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24">
         <div className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase text-red-700">Insights</p>
+          <p className="text-sm font-semibold uppercase text-muted">Insights</p>
           <h1 className="mt-4 text-5xl font-semibold leading-tight md:text-6xl">
             Thinking on AI strategy, GenAI, and building at the intersection.
           </h1>

@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { Urbanist } from "next/font/google";
 import { AdSenseScript } from "@/components/ads/adsense-script";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getSiteUrl, profile } from "@/lib/site";
 import "./globals.css";
 
+const urbanist = Urbanist({ subsets: ["latin"], variable: "--ff-body", display: "swap" });
+
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: `${profile.name} | Projects, minor works and profile`,
+    default: `${profile.name} | AI product builder, IIM Sambalpur MBA`,
     template: `%s | ${profile.name}`,
   },
   description: profile.title,
@@ -18,7 +21,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: `${profile.name} | Projects, minor works and profile`,
+    title: `${profile.name} | AI product builder, IIM Sambalpur MBA`,
     description: profile.title,
     url: getSiteUrl(),
     siteName: `${profile.name}`,
@@ -28,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} | Projects, minor works and profile`,
+    title: `${profile.name} | AI product builder, IIM Sambalpur MBA`,
     description: profile.title,
     images: ["/opengraph-image"],
   },
@@ -44,8 +47,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full scroll-smooth antialiased">
-      <body className="min-h-full bg-neutral-950 text-neutral-950">
+    <html lang="en" className={`${urbanist.variable} h-full antialiased`}>
+      <body className="min-h-full bg-paper text-ink">
         <SiteHeader />
         {children}
         <SiteFooter />

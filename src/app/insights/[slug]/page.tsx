@@ -47,13 +47,13 @@ export default async function InsightPage({ params }: InsightPageProps) {
   }
 
   return (
-    <main className="bg-neutral-100 pt-24 text-neutral-950">
-      <article className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-24">
+    <main className="bg-paper pt-24 text-neutral-950">
+      <article className="mx-auto max-w-3xl px-5 py-16 md:px-10 md:py-24">
         <Link href="/insights" className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-600 transition hover:text-neutral-950">
           <ArrowLeft size={16} aria-hidden="true" />
           Insights
         </Link>
-        <p className="mt-10 text-sm font-semibold uppercase text-red-700">{insight.tags.join(" / ")}</p>
+        <p className="mt-10 text-sm font-semibold uppercase text-muted">{insight.tags.join(" / ")}</p>
         <h1 className="mt-4 text-4xl font-semibold leading-tight md:text-6xl">{insight.title}</h1>
         <p className="mt-6 text-base leading-8 text-neutral-600">{insight.summary}</p>
         <p className="mt-6 text-sm text-neutral-500">

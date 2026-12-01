@@ -2,72 +2,63 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ExternalLink, Mail, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { identity } from "@/data/portfolioData";
 import { navItems, profile } from "@/lib/site";
 
 export function SiteHeader() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-neutral-950/68 backdrop-blur-xl">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 text-sm text-white md:px-8">
-        <Link href="/" className="flex items-center gap-3" aria-label="Akshay Keerthi home">
-          <span className="grid size-9 place-items-center rounded-sm border border-white/20 bg-white text-sm font-semibold text-neutral-950">
-            AK
-          </span>
-          <span className="hidden flex-col leading-none sm:flex">
-            <span className="font-semibold">{profile.name}</span>
-            <span className="mt-1 text-xs text-white/55">Projects &middot; Minor works &middot; Profile</span>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/85 backdrop-blur-md">
+      <nav className="wrap flex h-16 items-center justify-between text-sm text-ink">
+        <Link href="/" className="flex items-center gap-3" aria-label={`${profile.name} home`}>
+          <span className="font-[family-name:var(--ff-body)] text-2xl font-extrabold tracking-tight">
+            {identity.wordmark}
+            <span className="opacity-50">*</span>
           </span>
         </Link>
 
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-8 md:flex">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="text-white/68 transition hover:text-white">
+            <Link
+              key={item.href}
+              href={item.href}
+              className="t-label text-ink/70 transition-colors duration-300 hover:opacity-60"
+            >
               {item.label}
             </Link>
           ))}
         </div>
 
         <div className="flex items-center gap-3">
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden h-10 w-10 items-center justify-center rounded-sm border border-white/15 text-white/68 transition hover:border-white/40 hover:text-white sm:inline-flex"
-            aria-label="LinkedIn"
-          >
-            <ExternalLink size={16} aria-hidden="true" />
-          </a>
           <Link
             href="/contact"
-            className="inline-flex h-10 items-center gap-2 rounded-sm border border-white/15 px-3.5 text-white transition hover:border-white/40 hover:bg-white/10"
+            className="t-label inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-paper transition-colors duration-300 hover:bg-muted"
           >
-            <Mail size={16} aria-hidden="true" />
-            <span className="hidden sm:inline">Get in touch</span>
-            <ArrowUpRight size={15} aria-hidden="true" />
+            Get in touch
+            <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
           <button
             type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/15 text-white md:hidden"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            onClick={() => setOpen(!open)}
+            className="inline-flex size-10 items-center justify-center rounded-full border border-ink/20 md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
           >
-            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+            {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="border-t border-white/10 bg-neutral-950/95 px-5 py-4 backdrop-blur-xl md:hidden">
-          <div className="flex flex-col gap-3">
+      {open && (
+        <div className="border-t border-ink/10 bg-paper px-5 py-4 md:hidden">
+          <div className="flex flex-col gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="py-2 text-sm text-white/68 transition hover:text-white"
+                onClick={() => setOpen(false)}
+                className="py-3 font-[family-name:var(--ff-body)] text-2xl"
               >
                 {item.label}
               </Link>

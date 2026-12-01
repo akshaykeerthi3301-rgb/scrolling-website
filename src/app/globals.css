@@ -1,40 +1,69 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0907;
-  --foreground: #f7f1e8;
+  /* Layout system: 12 columns, 8px spacing scale, one container, one gutter. */
+  --max: 1440px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --col-gap: clamp(16px, 2vw, 24px);
+  --section-y: clamp(96px, 12vw, 160px);
+  --edge: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+
+  /* Cool grey-blue palette, measured from the reference's computed colours. */
+  --paper: #babec8;
+  --paper-2: #cdd0d8;
+  --ink: #151617;
+  --signal: #f2f5fc;
+  --muted: #44474a;
+  --line: rgba(21, 22, 23, 0.18);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  --radius-sm: 20px;
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-signal: var(--signal);
+  --color-muted: var(--muted);
+  --font-display: var(--ff-body), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--ff-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--ff-body), ui-monospace, monospace;
 }
 
 * {
   box-sizing: border-box;
-  letter-spacing: 0;
 }
 
 html {
-  background: var(--background);
+  background: var(--paper);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Geist", "Inter", "SF Pro Display", Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--ff-body), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: #7dd3fc;
-  color: #0c1929;
+  background: var(--ink);
+  color: var(--signal);
 }
 
 a,
 button {
   touch-action: manipulation;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -46,4 +75,167 @@ button {
     scroll-behavior: auto !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* ---------- Layout primitives ---------- */
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+.section {
+  padding-block: var(--section-y);
+}
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+/* ---------- Type scale (one definition per role) ---------- */
+.t-display,
+.t-h2,
+.t-h3,
+.t-row,
+.t-stat {
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.t-display {
+  font-size: clamp(3.5rem, 8.75vw, 8.5rem);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+.t-h2 {
+  font-size: clamp(2.5rem, 6.9vw, 6.25rem);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+.t-h3 {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.t-row {
+  font-size: clamp(1.75rem, 4vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.t-stat {
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.t-lead {
+  font-size: 1.25rem;
+  line-height: 2rem;
+  font-weight: 400;
+}
+@media (min-width: 768px) {
+  .t-lead {
+    font-size: 1.375rem;
+    line-height: 2.2rem;
+  }
+}
+.t-body {
+  font-size: 1rem;
+  line-height: 1.75rem;
+}
+.t-label {
+  font-family: var(--ff-body), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* ---------- Buttons: one size everywhere ---------- */
+.btn {
+  display: inline-flex;
+  height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  padding-inline: 25px;
+  border: 1px solid transparent;
+  font-family: var(--ff-body), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.3s ease-out, color 0.3s ease-out, border-color 0.3s ease-out;
+}
+
+/* ---------- Stacked pages ---------- */
+:root {
+  --stack-top: 88px;
+  --stack-step: 20px;
+}
+.stack-card {
+  position: sticky;
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+
+/* ---------- Section eyebrow: a small chip with a dot, so every section opens the same way ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: var(--signal);
+  color: var(--ink);
+  font-family: var(--ff-body), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  box-shadow: 0 1px 0 rgba(21, 22, 23, 0.08), 0 8px 20px -12px rgba(21, 22, 23, 0.35);
+}
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--ink);
+}
+.eyebrow-dark {
+  background: rgba(242, 245, 252, 0.1);
+  color: var(--signal);
+  box-shadow: inset 0 0 0 1px rgba(242, 245, 252, 0.25);
+}
+.eyebrow-dark::before {
+  background: var(--signal);
+}
+
+/* ---------- Draggable rails ---------- */
+.rail {
+  overflow-x: auto;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail.is-dragging {
+  cursor: grabbing;
 }

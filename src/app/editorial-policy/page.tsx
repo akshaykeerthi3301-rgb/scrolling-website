@@ -8,9 +8,9 @@ export const metadata: Metadata = {
 
 export default function EditorialPolicyPage() {
   return (
-    <main className="bg-neutral-100 pt-24 text-neutral-950">
-      <article className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-24">
-        <p className="text-sm font-semibold uppercase text-red-700">Editorial Policy</p>
+    <main className="bg-paper pt-24 text-neutral-950">
+      <article className="mx-auto max-w-3xl px-5 py-16 md:px-10 md:py-24">
+        <p className="text-sm font-semibold uppercase text-muted">Editorial Policy</p>
         <h1 className="mt-4 text-4xl font-semibold md:text-5xl">Editorial and Advertising Policy</h1>
         <p className="mt-6 text-sm text-neutral-500">Last updated: May 20, 2026</p>
 

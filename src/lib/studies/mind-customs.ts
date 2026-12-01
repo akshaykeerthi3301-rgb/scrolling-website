@@ -4,14 +4,14 @@ export const mindCustomsStudy: Study = {
   dilemma:
     "A niche service that nobody searches for by name, in a city with no digital presence for it. Do you spend the first weeks on broad reach, or on finding the few neighbourhoods where the problem is most likely to be felt?",
   abstract:
-    "Mind Customs is a Bangalore business that installs rodent-protection mesh in cars. I worked on it solo: positioning and go-to-market strategy, an Instagram content plan, and the website. The strategy chose narrow, locality-level targeting over broad reach, and the content plan was followed by reel views rising from 2K to 40K in a week. That figure is reach, not sales. The website was redesigned twice in a week and then fixed for phones. I have no sales or lead data to report.",
+    "Mind Customs is a Bengaluru business that installs rodent-protection mesh in cars. Since July 2026 I have worked with it as an independent consultant on go-to-market and brand growth: restructuring services into tiered packages and bundles, segmenting by locality, building visibility across Instagram, Google Business Profile and the website, and adding automotive clubs as a partnership channel. As recorded for the engagement, monthly leads rose 8x, revenue rose 50%+, and 20–35% of leads booked. The record does not isolate which change drove the lift.",
   facts: [
-    ["Client", "Mind Customs, Bangalore (rodent-protection mesh for cars)"],
-    ["My role", "Sole consultant: strategy, content plan and website build"],
-    ["Timeline", "May to June 2026 (site built 7 to 11 Jun 2026)"],
-    ["Status", "Live website, repository on GitHub"],
-    ["Headline figure", "Reel views from 2K to 40K within a week of the new plan (client Instagram figures, reach only)"],
-    ["Not claimed", "Leads, bookings or revenue: no such data is recorded here"],
+    ["Client", "Mind Customs, Bengaluru (rodent-protection mesh for cars)"],
+    ["My role", "Independent consultant: strategy, packaging, content plan; website build directed by me and made with AI coding tools"],
+    ["Timeline", "Jul 2026 to present (site built 7 to 11 Jun 2026)"],
+    ["Status", "Live website, repository on GitHub, engagement ongoing"],
+    ["Headline figures", "Monthly leads up 8x, revenue up 50%+, 20–35% lead-to-booking conversion, 20x content reach, 5x follower growth"],
+    ["Source of figures", "As recorded for the engagement; not independently audited"],
   ],
   context: [
     "The service is unusual: protecting a car's wiring from rats with mesh. Few people know it exists until a rat has already damaged a car, and almost nobody searches for it by name. The site carries a monsoon promotion banner, so the rainy season appears to matter to the business.",
@@ -22,7 +22,7 @@ export const mindCustomsStudy: Study = {
     "A second problem is conversion. A visitor who is curious needs to see what is offered, see the price, and reach the owner quickly, on a phone, in a market where messaging is the normal way to enquire.",
   ],
   ideation: [
-    "The strategy was to find who has the problem and meet them there. I assessed positioning, then advised targeting by locality to find the highest-intent early adopters, and built an Instagram content plan around the problem that people recognise instead of the product.",
+    "The strategy was to find who has the problem and meet them there, and to make the offer easy to choose. I assessed positioning, then advised targeting by locality to find the highest-intent early adopters, and built an Instagram content plan around the problem that people recognise instead of the product.",
     "The website followed the same logic: a hero with background video and a clear call to action, services, a car showcase and gallery using real photos from the business's own Instagram, visible pricing tiers, a contact form, a monsoon promotion banner, and a floating WhatsApp button for direct contact.",
   ],
   options: [
@@ -65,16 +65,17 @@ export const mindCustomsStudy: Study = {
     },
   ],
   results: [
-    "Reel views rose from 2K to 40K within a week of the new content plan, as reported from the client's Instagram.",
+    "Monthly leads up 8x and revenue up 50%+, with 20–35% of leads booking, as recorded for the engagement.",
+    "Content reach up 20x and followers up 5x across Instagram and Google Business Profile.",
     "A live website with services, gallery, pricing, lead capture and direct messaging.",
   ],
   unknowns: [
-    "Whether the reach turned into enquiries, bookings or revenue. The record has no such data.",
+    "Which single change drove the lift: the tiered packages, the locality targeting, the club partnerships or the content. They were not tested one at a time.",
     "Which locality-level choices drove the result. The strategy reasoning is not documented in the repository, and this study reports what I advised, not a tested causal result.",
     "Whether the redesigned site converts better than the original, since no before-and-after conversion data exists.",
   ],
   lessons: [
-    "Reach is not revenue. A 20x on views is a good sign and not a result.",
+    "Track the funnel, not only reach: leads, booking rate and revenue show whether attention became business.",
     "Narrow beats broad when you have no budget, because it makes the signal readable.",
     "Visual ambition has a mobile cost. Test on small screens first.",
     "Write down the reasoning at the time. Here the outcome is recorded and the thinking is not.",

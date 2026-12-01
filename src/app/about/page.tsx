@@ -13,7 +13,7 @@ const certifications = [
     title: "Executive Program in Forward Deployed AI Product Management",
     issuer: "IITM Pravartak",
     detail: "Taking AI products from prototype into real customer workflows",
-    status: "",
+    status: "In progress",
   },
   {
     title: "Generative AI certification",
@@ -31,27 +31,27 @@ const certifications = [
 
 const skillCategories = [
   {
-    title: "AI systems & prototyping",
-    skills: ["LLM agents", "Evaluation harnesses", "Guardrails and gates", "Prompt design", "Responsible AI"],
+    title: "AI products",
+    skills: ["Claude", "Claude Code", "ChatGPT", "Product requirements", "User interviews", "Quality bars and release gates"],
   },
   {
-    title: "Build tools",
-    skills: ["Python", "Next.js", "TypeScript", "Postgres", "GitHub", "Vercel", "Power BI", "Excel"],
+    title: "Tools",
+    skills: ["Excel (advanced)", "SQL (basic)", "Salesforce CRM", "Notion", "Google Workspace", "PowerPoint, Word, Outlook"],
   },
   {
-    title: "Domain & commercial",
-    skills: ["HNI wealth advisory", "Employee relations", "Marketplace vendor management", "Go-to-market", "Business cases", "Client escalations"],
+    title: "Domain",
+    skills: ["CXO, HNI and UHNI client advisory", "Employee relations", "Go-to-market", "Full-cycle recruiting"],
   },
 ];
 
 export default function AboutPage() {
   return (
-    <main className="bg-neutral-100 pt-24 text-neutral-950">
+    <main className="bg-paper pt-24 text-neutral-950">
       {/* Hero */}
-      <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
+      <section className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-sm font-semibold uppercase text-sky-700">About</p>
+            <p className="text-sm font-semibold uppercase text-muted">About</p>
             <h1 className="mt-4 text-5xl font-semibold leading-tight md:text-6xl">{profile.name}</h1>
             <p className="mt-5 text-sm text-neutral-600">
               {profile.location} &middot; IIM Sambalpur MBA
@@ -68,9 +68,9 @@ export default function AboutPage() {
 
       {/* Experience Timeline */}
       <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+        <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-20">
           <div className="flex items-center gap-3">
-            <Briefcase size={22} className="text-sky-700" aria-hidden="true" />
+            <Briefcase size={22} className="text-muted" aria-hidden="true" />
             <h2 className="text-2xl font-semibold">Experience</h2>
           </div>
           <div className="mt-8 grid gap-4">
@@ -82,12 +82,12 @@ export default function AboutPage() {
                 <div>
                   <p className="text-lg font-semibold">{exp.role}</p>
                   <p className="mt-1 text-sm text-neutral-500">
-                    {exp.company}, {exp.location} &middot; {exp.period}
+                    {[exp.company, exp.location].filter(Boolean).join(", ")} &middot; {exp.period}
                   </p>
                 </div>
                 <p className="text-sm text-neutral-600">{exp.highlight}</p>
                 <div className="md:text-right">
-                  <span className="inline-block rounded-sm bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-800">
+                  <span className="inline-block rounded-sm bg-sky-50 px-3 py-1 text-xs font-semibold text-ink">
                     {exp.metric}
                   </span>
                 </div>
@@ -98,9 +98,9 @@ export default function AboutPage() {
       </section>
 
       {/* Education */}
-      <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+      <section className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-20">
         <div className="flex items-center gap-3">
-          <GraduationCap size={22} className="text-sky-700" aria-hidden="true" />
+          <GraduationCap size={22} className="text-muted" aria-hidden="true" />
           <h2 className="text-2xl font-semibold">Education</h2>
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -129,9 +129,9 @@ export default function AboutPage() {
 
       {/* Certifications */}
       <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+        <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-20">
           <div className="flex items-center gap-3">
-            <ShieldCheck size={22} className="text-sky-700" aria-hidden="true" />
+            <ShieldCheck size={22} className="text-muted" aria-hidden="true" />
             <h2 className="text-2xl font-semibold">Certifications</h2>
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
@@ -140,7 +140,7 @@ export default function AboutPage() {
                 <p className="font-semibold">{cert.title}</p>
                 <p className="mt-2 text-sm text-neutral-500">{cert.issuer}</p>
                 <p className="mt-3 text-sm leading-7 text-neutral-600">{cert.detail}</p>
-                {cert.status && <p className="mt-3 text-xs font-semibold text-sky-700">{cert.status}</p>}
+                {cert.status && <p className="mt-3 text-xs font-semibold text-muted">{cert.status}</p>}
               </div>
             ))}
           </div>
@@ -148,9 +148,9 @@ export default function AboutPage() {
       </section>
 
       {/* Skills */}
-      <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+      <section className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-20">
         <div className="flex items-center gap-3">
-          <BookOpen size={22} className="text-sky-700" aria-hidden="true" />
+          <BookOpen size={22} className="text-muted" aria-hidden="true" />
           <h2 className="text-2xl font-semibold">Toolkit</h2>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
