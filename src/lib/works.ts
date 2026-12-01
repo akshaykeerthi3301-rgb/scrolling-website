@@ -81,8 +81,9 @@ export const works: Work[] = [
     type: "Autonomous sales agent with hard gates",
     year: "2026",
     tier: "case-study",
-    status: { kind: "code", label: "Code on GitHub · runs locally · not deployed yet" },
+    status: { kind: "live", label: "Live at cashflowpilot-olive.vercel.app" },
     links: [
+      { label: "Open the live demo", href: "https://cashflowpilot-olive.vercel.app" },
       { label: "Code on GitHub", href: "https://github.com/akshaykeerthi3301-rgb/cashflowpilot" },
     ],
     summary:
@@ -104,7 +105,7 @@ export const works: Work[] = [
       "Kept the demo fictional and said so, rather than implying customers that do not exist.",
     ],
     outcome:
-      "Runs end to end locally with a 59-test suite. A script measures AI reading accuracy against ground truth; I have not published a figure, so I am not quoting one. No public deployment yet.",
+      "Live as a public demo, with a one-minute simulated sales journey and an invoice prototype, backed by a 59-test suite. A script measures AI reading accuracy against ground truth; I have not published a figure, so I am not quoting one.",
   },
   {
     slug: "vendorsim",

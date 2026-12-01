@@ -4,12 +4,12 @@ export const cashflowpilotStudy: Study = {
   dilemma:
     "You are building an AI agent that sells to finance teams and then handles their invoices. How do you let it act on its own, while making it impossible for it to move money or go live before a human has agreed?",
   abstract:
-    "CashFlowPilot is a demonstration of an autonomous sales-to-production agent for an invoice reconciliation product, built to show how an agent can be given freedom and still be provably contained. The design rule was fixed on day one: code does every calculation and enforces every gate, and AI only reads messy text and writes words. The agent can find, pitch and trial against fictional companies, but the step that creates a customer account is impossible without a human's signed release. It is built and tested locally with a 59-test suite. It is not deployed, and no accuracy figure for the AI reader is published.",
+    "CashFlowPilot is a demonstration of an autonomous sales-to-production agent for an invoice reconciliation product, built to show how an agent can be given freedom and still be provably contained. The design rule was fixed on day one: code does every calculation and enforces every gate, and AI only reads messy text and writes words. The agent can find, pitch and trial against fictional companies, but the step that creates a customer account is impossible without a human's signed release. It is live as a public demo and backed by a 59-test suite. No accuracy figure for the AI reader is published.",
   facts: [
     ["Product", "Demo of an autonomous go-to-market agent plus a working invoice reconciliation engine"],
     ["My role", "Product owner: I set intent, goals, anti-goals and approved the design; the build used AI coding assistants. The stack choice was handed to the assistant and recorded as its call."],
     ["Timeline", "Designed and built 19 Nov 2026 (v0.1)"],
-    ["Status", "Code on GitHub; runs locally; not deployed"],
+    ["Status", "Live at cashflowpilot-olive.vercel.app; code on GitHub"],
     ["Evidence", "59 tests; 64 sample PDF invoices across 4 layouts, 7 of them scans; three design specs and three build plans"],
     ["Data", "All companies, people and invoices are fictional"],
   ],
@@ -91,7 +91,7 @@ export const cashflowpilotStudy: Study = {
     },
   ],
   results: [
-    "Runs end to end locally with no accounts or keys; a one-minute simulated journey and an invoice prototype that reads 64 sample PDFs.",
+    "Live as a public demo: a one-minute simulated journey and an invoice prototype that reads 64 sample PDFs. It also runs locally with no accounts or keys.",
     "A 59-test suite covering money maths, the answer key, the lock, the circuit breakers and the full flow.",
     "The lock is enforced on the server and covered by tests, so provisioning before a signed release is rejected.",
     "Three specs and three build plans, each stating goals, non-goals and anti-goals before any code.",
