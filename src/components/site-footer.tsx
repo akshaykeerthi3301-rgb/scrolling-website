@@ -11,6 +11,9 @@ export function SiteFooter() {
           <p className="t-h3">{profile.name}</p>
           <p className="t-label mt-2 text-paper/50">{profile.location}</p>
           <p className="t-body mt-6 max-w-xl text-paper/60">{profile.summary}</p>
+          <p className="t-body mt-4 text-paper/80">
+            <a href="/akshay-keerthi-resume.pdf" target="_blank" rel="noopener" className="underline underline-offset-4 transition-colors duration-300 hover:opacity-60">Download resume (PDF)</a>
+          </p>
           <p className="t-body mt-6 text-paper/80">
             Let&apos;s talk on <CopyEmail />
           </p>

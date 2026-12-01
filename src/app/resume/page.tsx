@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { certifications, education, identity } from "@/data/portfolioData";
 import { capabilities, experience, profile } from "@/lib/site";
@@ -24,7 +24,11 @@ export default function ResumePage() {
           <p className="t-lead mt-8 max-w-[40rem]">{profile.summary}</p>
           <p className="t-body mt-6 max-w-[40rem] text-ink/70">{identity.buildNote}</p>
           <div className="mt-12 flex flex-col gap-4 sm:flex-row">
-            <Link href="/contact" className="btn bg-signal text-ink hover:bg-ink hover:text-paper">
+            <a href="/akshay-keerthi-resume.pdf" target="_blank" rel="noopener" className="btn bg-ink text-signal hover:bg-muted">
+              Download the PDF
+              <Download size={16} aria-hidden="true" />
+            </a>
+            <Link href="/contact" className="btn border-ink hover:bg-ink hover:text-signal">
               Get in touch
               <ArrowUpRight size={16} aria-hidden="true" />
             </Link>

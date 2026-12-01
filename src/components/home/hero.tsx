@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, Download } from "lucide-react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useReveal } from "@/lib/use-reveal";
 import { profile } from "@/lib/site";
@@ -88,10 +87,10 @@ export function Hero() {
               See the projects
               <ArrowDownRight size={16} aria-hidden="true" />
             </a>
-            <Link href="/contact" className="btn border-ink hover:bg-ink hover:text-signal">
-              Get in touch
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
+            <a href="/akshay-keerthi-resume.pdf" target="_blank" rel="noopener" className="btn border-ink hover:bg-ink hover:text-signal">
+              Download resume
+              <Download size={16} aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>
